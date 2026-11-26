@@ -2,6 +2,10 @@
 
 Firmware ini disiapkan untuk dijalankan langsung di simulator [Wokwi ESP32](https://wokwi.com/).
 
+### Skematik Rangkaian IoT (Wokwi)
+
+![Skematik Rangkaian IoT Silo-Guard (ESP32 Wokwi)](../../docs/Documentation/IoT%20Design.png)
+
 ### Komponen Virtual:
 1. **ESP32 DevKit v1**
 2. **DHT22**: Sensor suhu dan kelembapan (terhubung ke pin GPIO 15).

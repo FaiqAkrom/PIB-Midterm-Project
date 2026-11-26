@@ -138,8 +138,11 @@ silo-guard/
 │   ├── init_db.sql               # Skrip DDL skema & seed data untuk PostgreSQL lokal
 │   └── simulate.js               # Skrip simulator multi-skenario (normal -> lembap -> busuk -> pulih)
 ├── docs/
+│   ├── Documentation/
+│   │   └── IoT Design.png        # Skematik rangkaian ESP32 Wokwi (DHT22, Potensiometer, Relay, LED)
 │   ├── ASSUMPTIONS.md            # Catatan asumsi teknis dan operasional
 │   ├── LIMITATIONS.md            # Batasan instrumen dan model simulasi
+│   ├── PERHITUNGAN_EKONOMI.md    # Dokumentasi model matematis susut & kerugian ekonomi
 │   └── WOKWI_CONNECTION.md       # Panduan arsitektur koneksi & pemecahan masalah Wokwi-MQTT
 ├── package.json                  # Root monorepo scripts & dependencies
 └── README.md
@@ -222,6 +225,8 @@ cd dashboard && npm install && npm run dev
 ---
 
 ### 4. Menjalankan Simulasi Firmware Wokwi (ESP32 Virtual)
+
+![Skematik Rangkaian IoT Silo-Guard (ESP32 Wokwi)](docs/Documentation/IoT%20Design.png)
 
 Untuk mensimulasikan sensor dan mikrokontroler fisik:
 1. Kunjungi [Wokwi ESP32](https://wokwi.com/).

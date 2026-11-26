@@ -96,6 +96,24 @@ export async function releaseFanManual(siloId) {
 }
 
 /**
+ * Kirim paket telemetri simulasi manual ke backend.
+ */
+export async function pushManualTelemetry({ siloId, temp, humidity, gas }) {
+  const res = await fetch(`${API_BASE}/api/telemetry`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      silo_id: siloId,
+      temp,
+      humidity,
+      gas,
+      force_override: true
+    })
+  });
+  return res.json();
+}
+
+/**
  * Berlangganan Event Realtime
  * Menggunakan SSE (Server-Sent Events) dari backend yang selalu bekerja secara lokal,
  * serta Supabase Realtime Channel jika akun Supabase aktif.

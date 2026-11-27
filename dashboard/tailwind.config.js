@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Manrope"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Manrope"', 'sans-serif'],
+        mono: ['"Manrope"', 'sans-serif'],
       },
       colors: {
         editorial: {

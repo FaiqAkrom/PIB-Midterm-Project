@@ -6,13 +6,14 @@
   body {
     background-color: #F6F5F1;
     color: #1A211D;
-    font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Manrope', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
 @layer components {
+
   /* Subtle editorial panel surface */
   .editorial-panel {
     background: rgba(255, 255, 255, 0.86);
@@ -83,22 +84,28 @@
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(26, 33, 29, 0.14);
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(26, 33, 29, 0.24);
 }
 
 /* Subtle organic animations */
 @keyframes float-slow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-4px);
   }
@@ -109,6 +116,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -119,6 +127,7 @@
   from {
     stroke-dashoffset: 600;
   }
+
   to {
     stroke-dashoffset: 0;
   }
@@ -128,6 +137,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -149,4 +159,29 @@
 .fan-running {
   animation: spin-fan 0.9s linear infinite;
   transform-origin: center;
+}
+
+/* Full-width ambient bottom glow for footer IoT status */
+.footer-ambient-glow-connected {
+  background:
+    radial-gradient(ellipse 80% 150% at 50% 120%, rgba(34, 197, 94, 0.36) 0%, rgba(16, 185, 129, 0.16) 46%, rgba(246, 245, 241, 0) 85%),
+    linear-gradient(to top, rgba(34, 197, 94, 0.20) 0%, rgba(34, 197, 94, 0) 100%);
+  box-shadow: inset 0 -2px 16px rgba(34, 197, 94, 0.32);
+}
+
+.footer-ambient-glow-disconnected {
+  background:
+    radial-gradient(ellipse 80% 150% at 50% 120%, rgba(100, 116, 139, 0.28) 0%, rgba(148, 163, 184, 0.13) 46%, rgba(246, 245, 241, 0) 85%),
+    linear-gradient(to top, rgba(100, 116, 139, 0.16) 0%, rgba(148, 163, 184, 0) 100%);
+  box-shadow: inset 0 -2px 14px rgba(100, 116, 139, 0.24);
+}
+
+.iot-dot-glow-connected {
+  background-color: #22c55e;
+  box-shadow: 0 0 8px 2px #22c55e, 0 0 16px 4px rgba(34, 197, 94, 0.6);
+}
+
+.iot-dot-glow-disconnected {
+  background-color: #64748b;
+  box-shadow: 0 0 8px 2px rgba(100, 116, 139, 0.75), 0 0 14px 3px rgba(100, 116, 139, 0.4);
 }

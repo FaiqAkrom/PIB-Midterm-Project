@@ -1,4 +1,5 @@
 import { Activity, Fan, SlidersHorizontal, RotateCcw } from 'lucide-react';
+import Lumbung3DModel from './Lumbung3DModel';
 
 export default function HumanHealthOverview({
   granaryTerm = 'Lumbung Pangan',
@@ -54,11 +55,10 @@ export default function HumanHealthOverview({
           <button
             type="button"
             onClick={onToggleFan}
-            className={`w-9 h-9 rounded-[0.625rem] border flex items-center justify-center transition cursor-pointer ${
-              fanOn
+            className={`w-9 h-9 rounded-[0.625rem] border flex items-center justify-center transition cursor-pointer ${fanOn
                 ? 'bg-[#234232] text-[#D4F322] border-[#234232] shadow-sm'
                 : 'editorial-icon-btn'
-            }`}
+              }`}
             title={fanOn ? 'Matikan Kipas Manual' : 'Nyalakan Kipas Manual'}
             aria-label="Kontrol Kipas"
           >
@@ -75,58 +75,16 @@ export default function HumanHealthOverview({
           </button>
         </div>
 
-        {/* Ethereal Blurred Atmospheric Granary / Leuit Silhouette */}
-        <div className="relative w-60 h-64 sm:w-72 sm:h-80 flex items-center justify-center pointer-events-none animate-float-slow">
-          <svg viewBox="0 0 300 320" className="w-full h-full overflow-visible">
-            <defs>
-              <radialGradient id="siloGlow" cx="50%" cy="46%" r="50%">
-                <stop offset="0%" stopColor="#9EB09E" stopOpacity="0.34" />
-                <stop offset="65%" stopColor="#D6D3CB" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#F6F5F1" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="siloSilhouette" x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stopColor="#262A27" stopOpacity="0.86" />
-                <stop offset="48%" stopColor="#656A66" stopOpacity="0.48" />
-                <stop offset="86%" stopColor="#B4B7B2" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#F6F5F1" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="grainSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1B211D" stopOpacity="0.78" />
-                <stop offset="65%" stopColor="#7A7F79" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#F6F5F1" stopOpacity="0" />
-              </linearGradient>
-              <filter id="softSiloBlur" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur stdDeviation="5.5" />
-              </filter>
-            </defs>
-
-            {/* Ambient Halo */}
-            <circle cx="152" cy="150" r="130" fill="url(#siloGlow)" />
-
-            {/* Softly Blurred Granary Roof & Architectural Form (Leuit / Silo) */}
-            <g filter="url(#softSiloBlur)">
-              {/* Roof crown */}
-              <path
-                d="M150 38 C178 44, 212 86, 224 128 L76 128 C88 86, 122 44, 150 38 Z"
-                fill="url(#siloSilhouette)"
-              />
-              {/* Main Granary Body tapering smoothly into mist */}
-              <path
-                d="M90 124 L210 124 L222 268 C196 290, 104 290, 78 268 Z"
-                fill="url(#grainSheen)"
-              />
-              {/* Inner core shadow representing grain mass */}
-              <ellipse cx="150" cy="186" rx="46" ry="54" fill="#234232" fillOpacity="0.14" />
-            </g>
-
-            {/* Subtle crisp geometric outline accent */}
-            <path
-              d="M150 44 C174 54, 200 92, 212 126 M150 44 C126 54, 100 92, 88 126"
-              fill="none"
-              stroke="rgba(255,255,255,0.45)"
-              strokeWidth="1.2"
-            />
-          </svg>
+        {/* Interactive 3D Papercraft Lumbung Padi / Leuit Diorama */}
+        <div className="relative z-10 flex items-center justify-center">
+          <Lumbung3DModel
+            temp={temp}
+            humidity={humidity}
+            gas={gas}
+            fanOn={fanOn}
+            onToggleFan={onToggleFan}
+            onOpenSensor={onToggleSimulator}
+          />
         </div>
 
         {/* Floating Indicator 1: Bottom-Left — Suhu Ruang */}
@@ -188,11 +146,10 @@ export default function HumanHealthOverview({
           >
             <div className="flex items-center justify-end gap-2">
               <span
-                className={`w-2.5 h-2.5 rounded-full transition ${
-                  fanOn
+                className={`w-2.5 h-2.5 rounded-full transition ${fanOn
                     ? 'bg-[#D4F322] ring-4 ring-[#D4F322]/35'
                     : 'bg-[#B9C0BA] ring-4 ring-black/[0.04]'
-                }`}
+                  }`}
               />
               <span className="text-xl sm:text-2xl font-normal tracking-tight text-[#1A211D] group-hover:text-[#234232] transition">
                 {fanOn ? 'AKTIF' : 'SIAGA'}
@@ -203,8 +160,8 @@ export default function HumanHealthOverview({
               {isFanManual
                 ? `Manual ${manualRemainingMin !== null ? `(${manualRemainingMin}m)` : ''}`
                 : fanOn
-                ? 'Sirkulasi Otomatis'
-                : 'Standby Otomatis'}
+                  ? 'Sirkulasi Otomatis'
+                  : 'Standby Otomatis'}
             </div>
           </button>
 

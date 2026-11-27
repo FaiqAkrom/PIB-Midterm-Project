@@ -502,35 +502,6 @@ export default function App() {
                 </div>
               </section>
             </div>
-
-            {/* Subtle Simulation Disclaimer Footer + IoT Connection Glow Status */}
-            <footer className="pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-[#7B847E] border-t border-black/[0.05]">
-              <p className="leading-relaxed">
-                {SYSTEM_DISCLAIMER}{' '}
-                <span
-                  className={`inline-flex items-center gap-1.5 ml-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border align-middle transition-all duration-500 ${isOnline && isLiveDeviceActive
-                    ? 'bg-emerald-500/15 text-[#234232] border-emerald-500/35 shadow-[0_0_14px_rgba(34,197,94,0.35)]'
-                    : 'bg-slate-400/15 text-[#6E7771] border-slate-400/35 shadow-[0_0_12px_rgba(148,163,184,0.3)]'
-                    }`}
-                  title={
-                    isOnline && isLiveDeviceActive
-                      ? 'Backend terhubung dan menerima data real-time dari perangkat IoT'
-                      : 'Backend belum menerima sinyal real-time dari perangkat IoT'
-                  }
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full transition-all duration-500 ${isOnline && isLiveDeviceActive
-                      ? 'bg-emerald-500 shadow-[0_0_8px_2px_rgba(34,197,94,0.85)] animate-pulse'
-                      : 'bg-slate-400 shadow-[0_0_6px_2px_rgba(148,163,184,0.7)]'
-                      }`}
-                  />
-                  {isOnline && isLiveDeviceActive ? 'IoT Terhubung' : 'IoT Belum Terhubung'}
-                </span>
-              </p>
-              <span className="font-mono shrink-0">
-                {selectedSilo?.nama} ({selectedSilo?.id})
-              </span>
-            </footer>
           </div>
         )}
 
@@ -651,6 +622,48 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {/* Full-Width Footer with Ambient Bottom IoT Connection Glow */}
+      <footer
+        className="relative w-full overflow-hidden border-t border-black/[0.05] mt-auto"
+        title={
+          isOnline && isLiveDeviceActive
+            ? 'Backend terhubung dan menerima data real-time dari perangkat IoT'
+            : 'Backend belum menerima sinyal real-time dari perangkat IoT'
+        }
+      >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-0 transition-all duration-700 ${
+            isOnline && isLiveDeviceActive
+              ? 'footer-ambient-glow-connected'
+              : 'footer-ambient-glow-disconnected'
+          }`}
+        />
+        <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-7 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#5C6660]">
+          <p className="leading-relaxed">{SYSTEM_DISCLAIMER}</p>
+          <div className="flex items-center gap-3 shrink-0 font-medium">
+            <span className="text-[#4A554E]">
+              {selectedSilo?.nama} ({selectedSilo?.id})
+            </span>
+            <span className="text-black/20">•</span>
+            <span
+              className={`inline-flex items-center gap-1.5 ${
+                isOnline && isLiveDeviceActive ? 'text-[#14532d] font-semibold' : 'text-[#5C6660]'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${
+                  isOnline && isLiveDeviceActive
+                    ? 'iot-dot-glow-connected animate-pulse'
+                    : 'iot-dot-glow-disconnected'
+                }`}
+              />
+              {isOnline && isLiveDeviceActive ? 'IoT Terhubung' : 'IoT Belum Terhubung'}
+            </span>
+          </div>
+        </div>
+      </footer>
 
       {/* Modals */}
       <MetricDetailModal

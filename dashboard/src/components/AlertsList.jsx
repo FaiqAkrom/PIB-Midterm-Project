@@ -10,9 +10,8 @@ export default function AlertsList({ alerts = [] }) {
 
   const formatTimestamp = (ts) => {
     if (!ts) return '';
-    const date = new Date(ts);
     return (
-      date.toLocaleTimeString('id-ID', {
+      new Date(ts).toLocaleTimeString('id-ID', {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
@@ -21,32 +20,30 @@ export default function AlertsList({ alerts = [] }) {
   };
 
   return (
-    <div className="glass-card p-5 sm:p-6 flex flex-col h-full">
-      <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/70">
+    <div className="editorial-panel p-5 sm:p-6 flex flex-col h-full animate-fade-up">
+      <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#1E5336]/10 text-[#1E5336] border border-[#1E5336]/15 flex items-center justify-center shrink-0">
-            <Bell className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-xl bg-[#EDF3EE] text-[#234232] flex items-center justify-center shrink-0">
+            <Bell className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-extrabold text-slate-900 tracking-tight">
+            <h3 className="text-base font-medium text-[#1A211D]">
               Catatan Peringatan &amp; Kondisi Lumbung
             </h3>
-            <p className="text-xs text-slate-500 font-medium">
-              Histori alarm dan respon tata kelola lumbung
-            </p>
+            <p className="text-xs text-[#7B847E]">Histori alarm dan respon tata kelola</p>
           </div>
         </div>
-        <span className="text-xs font-bold px-3 py-1 rounded-full glass-pill text-slate-700 shrink-0">
-          {alerts.length} Riwayat
+        <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#F1F0EC] text-[#4A554E]">
+          {alerts.length}
         </span>
       </div>
 
-      <div className="mt-4 space-y-3 max-h-[26rem] overflow-y-auto pr-1 flex-1">
+      <div className="mt-4 space-y-2.5 max-h-[26rem] overflow-y-auto pr-1 flex-1">
         {alerts.length === 0 ? (
-          <div className="py-12 text-center text-slate-500 text-xs glass-tile">
-            <ShieldCheck className="w-9 h-9 mx-auto text-emerald-500 mb-2.5 opacity-80" />
-            <p className="font-semibold text-slate-700">Lumbung dalam keadaan aman dan optimal</p>
-            <p className="mt-0.5 text-slate-500">Belum ada peringatan anomali tercatat.</p>
+          <div className="py-12 text-center text-[#7B847E] text-xs bg-[#F6F5F1] rounded-xl border border-black/[0.04]">
+            <ShieldCheck className="w-8 h-8 mx-auto text-[#3C7A57] mb-2 opacity-75" />
+            <p className="font-semibold text-[#1A211D]">Lumbung dalam keadaan aman dan optimal</p>
+            <p className="mt-0.5">Belum ada peringatan anomali tercatat.</p>
           </div>
         ) : (
           alerts.map((alert) => {
@@ -58,22 +55,18 @@ export default function AlertsList({ alerts = [] }) {
             return (
               <div
                 key={itemKey}
-                className={`p-3.5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md bg-gradient-to-br from-white/85 ${isBahaya
-                  ? 'to-rose-50/90 border-rose-200/80 hover:to-rose-100/80 hover:border-rose-300'
-                  : isWaspada
-                    ? 'to-amber-50/90 border-amber-200/80 hover:to-amber-100/80 hover:border-amber-300'
-                    : 'to-emerald-50/90 border-emerald-200/80 hover:to-emerald-100/80 hover:border-emerald-300'
-                  }`}
+                className="p-3.5 rounded-xl bg-[#FAF9F5] hover:bg-white border border-black/[0.06] transition-all"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <div
-                      className={`p-2 rounded-xl shrink-0 mt-0.5 ${isBahaya
-                        ? 'bg-rose-100 text-rose-600'
-                        : isWaspada
-                          ? 'bg-amber-100 text-amber-600'
-                          : 'bg-emerald-100 text-emerald-600'
-                        }`}
+                      className={`p-2 rounded-lg shrink-0 mt-0.5 ${
+                        isBahaya
+                          ? 'bg-rose-100 text-[#C95D4B]'
+                          : isWaspada
+                          ? 'bg-amber-100 text-[#B68523]'
+                          : 'bg-[#EDF3EE] text-[#234232]'
+                      }`}
                     >
                       {isBahaya ? (
                         <Flame className="w-4 h-4" />
@@ -85,18 +78,19 @@ export default function AlertsList({ alerts = [] }) {
                     </div>
 
                     <div>
-                      <p className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                      <p className="text-xs sm:text-sm font-medium text-[#1A211D] leading-snug">
                         {alert.pesan_lokal || alert.pesan_teknis || 'Kondisi stabil'}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-slate-500">
+                      <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-[#7B847E]">
                         <span
-                          className={`font-bold uppercase text-[10px] px-2 py-0.5 rounded-full ${isBahaya
-                            ? 'bg-rose-100 text-rose-700'
-                            : isWaspada
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-emerald-100 text-emerald-700'
-                            }`}
+                          className={`font-semibold uppercase text-[10px] px-2 py-0.5 rounded-full ${
+                            isBahaya
+                              ? 'bg-rose-100 text-[#C95D4B]'
+                              : isWaspada
+                              ? 'bg-amber-100 text-[#B68523]'
+                              : 'bg-[#EDF3EE] text-[#234232]'
+                          }`}
                         >
                           {alert.level || 'Info'}
                         </span>
@@ -105,7 +99,7 @@ export default function AlertsList({ alerts = [] }) {
                         {alert.jenis && (
                           <>
                             <span>•</span>
-                            <span className="font-mono text-slate-600">{alert.jenis}</span>
+                            <span className="font-mono">{alert.jenis}</span>
                           </>
                         )}
                       </div>
@@ -114,8 +108,9 @@ export default function AlertsList({ alerts = [] }) {
 
                   {alert.pesan_teknis && (
                     <button
+                      type="button"
                       onClick={() => toggleExpand(itemKey)}
-                      className="p-1.5 rounded-full hover:bg-white/70 text-slate-500 hover:text-slate-900 transition cursor-pointer shrink-0"
+                      className="p-1.5 rounded-lg hover:bg-[#ECEBE6] text-[#7B847E] hover:text-[#1A211D] transition cursor-pointer shrink-0"
                       title="Lihat pesan teknis instrumen"
                       aria-label="Toggle detail telemetri"
                     >
@@ -125,10 +120,10 @@ export default function AlertsList({ alerts = [] }) {
                 </div>
 
                 {isExpanded && alert.pesan_teknis && (
-                  <div className="mt-3 pt-2.5 flex items-start gap-2 text-xs font-mono text-slate-600 bg-white/80 p-3 rounded-xl border border-white select-text">
-                    <Terminal className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
+                  <div className="mt-3 flex items-start gap-2 text-xs font-mono text-[#4A554E] bg-white p-3 rounded-lg border border-black/[0.06]">
+                    <Terminal className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#7B847E]" />
                     <div>
-                      <strong className="text-slate-900 block font-sans text-[11px] mb-0.5">
+                      <strong className="text-[#1A211D] block font-sans text-[11px] mb-0.5">
                         Telemetri Sensor:
                       </strong>
                       <span>{alert.pesan_teknis}</span>

@@ -19,80 +19,81 @@ export default function TrendsChart({ telemetryHistory = [], onRangeChange, curr
     .reverse()
     .map((item) => {
       const date = item.created_at ? new Date(item.created_at) : new Date();
-      const timeStr = date.toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
       return {
-        time: timeStr,
+        time: date.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }),
         temp: Number(item.temp),
         humidity: Number(item.humidity),
-        gas: Number(item.gas),
-        fan: item.fan_on ? 1 : 0
+        gas: Number(item.gas)
       };
     });
 
   const metricTabs = [
-    { id: 'all', label: 'Semua', activeClass: 'bg-white text-slate-900 shadow-sm' },
-    { id: 'temp', label: 'Suhu', activeClass: 'bg-white text-orange-600 shadow-sm' },
-    { id: 'humidity', label: 'RH %', activeClass: 'bg-white text-[#1E5336] shadow-sm' },
-    { id: 'gas', label: 'Gas', activeClass: 'bg-white text-rose-600 shadow-sm' }
+    { id: 'all', label: 'Semua' },
+    { id: 'temp', label: 'Suhu' },
+    { id: 'humidity', label: 'RH %' },
+    { id: 'gas', label: 'Gas' }
   ];
 
   return (
-    <div className="glass-card p-5 sm:p-6">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-white/70">
+    <div className="editorial-panel p-5 sm:p-7 animate-fade-up">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-black/[0.06]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#1E5336]/10 text-[#1E5336] border border-[#1E5336]/15 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#EDF3EE] text-[#234232] flex items-center justify-center shrink-0">
             <Activity className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#1A211D]">
               Grafik Tren Mikroklimat &amp; Ambang Batas
-            </h3>
-            <p className="text-xs text-slate-500 font-medium">
+            </h2>
+            <p className="text-xs text-[#7B847E]">
               Data historis telemetri sensor lumbung secara real-time
             </p>
           </div>
         </div>
 
-        {/* Pemilih Tab & Rentang Waktu */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Filter Metrik */}
-          <div className="flex bg-[#DDE4E6]/90 p-1 rounded-full border border-white/70 text-xs font-semibold">
+          <div className="flex bg-[#F1F0EC] p-1 rounded-full border border-black/[0.05] text-xs font-semibold">
             {metricTabs.map((tab) => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setActiveMetric(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${activeMetric === tab.id
-                  ? tab.activeClass
-                  : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
+                  activeMetric === tab.id
+                    ? 'bg-white text-[#1A211D] shadow-pill'
+                    : 'text-[#7B847E] hover:text-[#1A211D]'
+                }`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
 
-          {/* Pemilih Rentang Waktu */}
-          <div className="flex items-center gap-1 bg-[#DDE4E6]/90 p-1 rounded-full border border-white/70 text-xs">
-            <Clock className="w-3.5 h-3.5 text-slate-500 ml-2 mr-0.5" />
+          <div className="flex items-center gap-1 bg-[#F1F0EC] p-1 rounded-full border border-black/[0.05] text-xs">
+            <Clock className="w-3.5 h-3.5 text-[#7B847E] ml-2 mr-0.5" />
             <button
+              type="button"
               onClick={() => onRangeChange?.('1h')}
-              className={`px-3 py-1.5 rounded-full font-semibold transition cursor-pointer ${currentRange === '1h'
-                ? 'bg-[#B5EA3A] text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-                }`}
+              className={`px-3 py-1.5 rounded-full font-semibold transition cursor-pointer ${
+                currentRange === '1h'
+                  ? 'bg-[#234232] text-white'
+                  : 'text-[#7B847E] hover:text-[#1A211D]'
+              }`}
             >
               1 Jam
             </button>
             <button
+              type="button"
               onClick={() => onRangeChange?.('24h')}
-              className={`px-3 py-1.5 rounded-full font-semibold transition cursor-pointer ${currentRange === '24h'
-                ? 'bg-[#B5EA3A] text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-                }`}
+              className={`px-3 py-1.5 rounded-full font-semibold transition cursor-pointer ${
+                currentRange === '24h'
+                  ? 'bg-[#234232] text-white'
+                  : 'text-[#7B847E] hover:text-[#1A211D]'
+              }`}
             >
               24 Jam
             </button>
@@ -100,117 +101,102 @@ export default function TrendsChart({ telemetryHistory = [], onRangeChange, curr
         </div>
       </div>
 
-      {/* Area Grafik Recharts */}
-      <div className="mt-5 glass-tile p-3 sm:p-4">
-        <div className="h-64 sm:h-72 lg:h-80 w-full">
+      <div className="mt-5 bg-[#FAF9F5] rounded-xl p-4 border border-black/[0.05]">
+        <div className="h-64 sm:h-80 w-full">
           {formattedData.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-slate-500 text-xs gap-2">
-              <Activity className="w-7 h-7 text-slate-400 opacity-70" />
+            <div className="h-full flex flex-col items-center justify-center text-[#7B847E] text-xs gap-2">
+              <Activity className="w-7 h-7 opacity-60" />
               <span>Menunggu data telemetri pertama dari sensor ESP32...</span>
             </div>
           ) : (
-            <>
-              {formattedData.length === 1 && (
-                <div className="text-[11px] font-medium text-amber-800 bg-amber-50/90 border border-amber-200/80 px-3 py-1.5 rounded-xl mb-2 text-center">
-                  Baru 1 titik telemetri tercatat. Kurva garis akan otomatis tersambung saat titik berikutnya masuk.
-                </div>
-              )}
-              <ResponsiveContainer width="100%" height={formattedData.length === 1 ? '88%' : '100%'}>
-                <LineChart data={formattedData} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.28)" vertical={false} />
-                  <XAxis dataKey="time" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                      backdropFilter: 'blur(12px)',
-                      borderColor: 'rgba(255, 255, 255, 0.9)',
-                      borderRadius: '16px',
-                      boxShadow: '0 10px 25px -5px rgba(27, 36, 40, 0.12)',
-                      fontSize: '12px',
-                      color: '#1B2428'
-                    }}
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={formattedData} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(26, 33, 29, 0.06)" vertical={false} />
+                <XAxis dataKey="time" stroke="#7B847E" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#7B847E" fontSize={11} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFFFF',
+                    borderColor: 'rgba(26, 33, 29, 0.08)',
+                    borderRadius: '12px',
+                    boxShadow: '0 8px 24px -6px rgba(26, 33, 29, 0.1)',
+                    fontSize: '12px',
+                    color: '#1A211D'
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
+
+                {(activeMetric === 'all' || activeMetric === 'temp') && (
+                  <ReferenceLine
+                    y={32}
+                    stroke="#C95D4B"
+                    strokeDasharray="3 3"
+                    label={{ value: 'Batas Suhu 32°C', fill: '#C95D4B', fontSize: 10, position: 'insideTopRight' }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
+                )}
+                {(activeMetric === 'all' || activeMetric === 'humidity') && (
+                  <ReferenceLine
+                    y={70}
+                    stroke="#D6A136"
+                    strokeDasharray="3 3"
+                    label={{ value: 'Batas RH 70%', fill: '#B68523', fontSize: 10, position: 'insideTopLeft' }}
+                  />
+                )}
+                {(activeMetric === 'all' || activeMetric === 'gas') && (
+                  <ReferenceLine
+                    y={400}
+                    stroke="#647F8F"
+                    strokeDasharray="4 2"
+                    label={{ value: 'Batas Gas 400 ppm', fill: '#647F8F', fontSize: 10, position: 'insideTopRight' }}
+                  />
+                )}
 
-                  {/* Garis Ambang Batas Kritis */}
-                  {(activeMetric === 'all' || activeMetric === 'temp') && (
-                    <ReferenceLine
-                      y={32}
-                      stroke="#EF4444"
-                      strokeDasharray="3 3"
-                      label={{ value: 'Batas Suhu 32°C', fill: '#EF4444', fontSize: 10, position: 'insideTopRight' }}
-                    />
-                  )}
-                  {(activeMetric === 'all' || activeMetric === 'humidity') && (
-                    <ReferenceLine
-                      y={70}
-                      stroke="#F59E0B"
-                      strokeDasharray="3 3"
-                      label={{ value: 'Batas RH 70%', fill: '#D97706', fontSize: 10, position: 'insideTopLeft' }}
-                    />
-                  )}
-                  {(activeMetric === 'all' || activeMetric === 'gas') && (
-                    <ReferenceLine
-                      y={400}
-                      stroke="#EF4444"
-                      strokeDasharray="4 2"
-                      label={{ value: 'Batas Gas 400 ppm', fill: '#EF4444', fontSize: 10, position: 'insideTopRight' }}
-                    />
-                  )}
-
-                  {/* Garis Suhu */}
-                  {(activeMetric === 'all' || activeMetric === 'temp') && (
-                    <Line
-                      type="monotone"
-                      dataKey="temp"
-                      name="Suhu (°C)"
-                      stroke="#E87A38"
-                      strokeWidth={2.5}
-                      dot={formattedData.length <= 3 ? { r: 4, fill: '#E87A38' } : false}
-                      activeDot={{ r: 5, fill: '#E87A38' }}
-                    />
-                  )}
-
-                  {/* Garis Kelembapan */}
-                  {(activeMetric === 'all' || activeMetric === 'humidity') && (
-                    <Line
-                      type="monotone"
-                      dataKey="humidity"
-                      name="Kelembapan (%)"
-                      stroke="#1E5336"
-                      strokeWidth={2.5}
-                      dot={formattedData.length <= 3 ? { r: 4, fill: '#1E5336' } : false}
-                      activeDot={{ r: 5, fill: '#1E5336' }}
-                    />
-                  )}
-
-                  {/* Garis Gas */}
-                  {(activeMetric === 'all' || activeMetric === 'gas') && (
-                    <Line
-                      type="monotone"
-                      dataKey="gas"
-                      name="Gas Busuk (PPM)"
-                      stroke="#EF4444"
-                      strokeWidth={2}
-                      dot={formattedData.length <= 3 ? { r: 4, fill: '#EF4444' } : false}
-                      activeDot={{ r: 4, fill: '#EF4444' }}
-                    />
-                  )}
-                </LineChart>
-              </ResponsiveContainer>
-            </>
+                {(activeMetric === 'all' || activeMetric === 'temp') && (
+                  <Line
+                    type="monotone"
+                    dataKey="temp"
+                    name="Suhu (°C)"
+                    stroke="#DF9B78"
+                    strokeWidth={2.4}
+                    dot={formattedData.length <= 3 ? { r: 4, fill: '#DF9B78' } : false}
+                    activeDot={{ r: 5, fill: '#DF9B78' }}
+                  />
+                )}
+                {(activeMetric === 'all' || activeMetric === 'humidity') && (
+                  <Line
+                    type="monotone"
+                    dataKey="humidity"
+                    name="Kelembapan (%)"
+                    stroke="#234232"
+                    strokeWidth={2.4}
+                    dot={formattedData.length <= 3 ? { r: 4, fill: '#234232' } : false}
+                    activeDot={{ r: 5, fill: '#234232' }}
+                  />
+                )}
+                {(activeMetric === 'all' || activeMetric === 'gas') && (
+                  <Line
+                    type="monotone"
+                    dataKey="gas"
+                    name="Gas Busuk (PPM)"
+                    stroke="#647F8F"
+                    strokeWidth={2}
+                    dot={formattedData.length <= 3 ? { r: 4, fill: '#647F8F' } : false}
+                    activeDot={{ r: 4, fill: '#647F8F' }}
+                  />
+                )}
+              </LineChart>
+            </ResponsiveContainer>
           )}
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-white/70 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
-        <span className="inline-flex items-center gap-2 bg-white/55 px-3 py-1 rounded-full border border-white/80 font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+      <div className="mt-4 pt-3 border-t border-black/[0.06] flex flex-wrap items-center justify-between text-xs text-[#7B847E] gap-2">
+        <span className="inline-flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#3C7A57]" />
           Kondisi Ideal: Suhu 24°C – 30°C | RH 60% – 68%
         </span>
-        <span className="inline-flex items-center gap-2 bg-white/55 px-3 py-1 rounded-full border border-white/80 font-medium">
-          <span className="w-2 h-2 rounded-full bg-rose-500" />
+        <span className="inline-flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#C95D4B]" />
           Ambang Waspada Kipas: RH &gt; 70% atau Gas &gt; 400 PPM
         </span>
       </div>

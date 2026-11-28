@@ -10,6 +10,8 @@
 
 ## Ringkasan Proyek
 
+![Pratinjau Dashboard Silo-Guard](docs/Documentation/Dashboard.png)
+
 **Silo-Guard** adalah prototipe sistem manajemen lumbung padi pascapanen terintegrasi yang memadukan tiga pilar utama:
 1. **Pemantauan Mikroklimat Presisi:** Sensor virtual suhu & kelembapan (DHT22) serta gas pembusukan organik (MQ-2/MQ-135) yang terhubung ke ESP32.
 2. **Kearifan Lokal Adat Nusantara:** Bahasa dan antarmuka dirancang khusus untuk petani desa tanpa istilah teknis rumit. Seluruh istilah status dan peringatan disesuaikan dengan tradisi lokal (Sunda: *Leuit*, Jawa: *Lumbung*, atau *Bahasa Petani Lugas*) yang dapat diganti secara dinamis via kamus `locale/kearifan_lokal.json`.
@@ -139,6 +141,7 @@ silo-guard/
 │   └── simulate.js               # Skrip simulator multi-skenario (normal -> lembap -> busuk -> pulih)
 ├── docs/
 │   ├── Documentation/
+│   │   ├── Dashboard.png         # Pratinjau tampilan utama dashboard Silo-Guard (3D papercraft diorama)
 │   │   └── IoT Design.png        # Skematik rangkaian ESP32 Wokwi (DHT22, Potensiometer, Relay, LED)
 │   ├── ASSUMPTIONS.md            # Catatan asumsi teknis dan operasional
 │   ├── LIMITATIONS.md            # Batasan instrumen dan model simulasi
